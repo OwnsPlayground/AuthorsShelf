@@ -4,6 +4,26 @@ A local-first, illustrated bookshelf and reading space for writers.
 
 This repository contains the completed **Web Edition (v0.14.10)** and will be used for the upcoming **Obsidian plugin (starting at v1.0.0)**.
 
+## Web Edition · Animated Demo
+
+### An illustrated bookshelf for your stories
+
+![Author's Shelf — interactive bookshelf and 3D book preview](./docs/media/AuthorsShelf-README-Demo.gif)
+
+Browse your personal library as a collection of illustrated books. Hover to explore, pull a book out of the shelf, view its cover in 3D, and open it for reading. Book covers are customizable, with a focus on a calm, tactile, hand-crafted feel.
+
+### Three art styles, multiple ways to arrange
+
+![Author's Shelf — art styles and bookshelf layouts](./docs/media/AuthorsShelf-Styles-and-Layouts.gif)
+
+Switch between three visual modes and three library layouts:
+
+- **Upright bookshelf** — stand books together on a continuous shelf and unfold a cover before opening it.
+- **Mixed bookshelf** — combine upright books and horizontal stacks; use arrangement mode to drag and reposition books.
+- **Creation timeline** — browse works grouped by their creation dates, newest first.
+
+Other Web Edition features include local folder import for manuscript chapters, a customizable reading experience, book-cover design options, and local reading progress.
+
 ## Web Edition
 
 The standalone web app lives in [`web/`](./web/).
