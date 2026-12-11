@@ -8,13 +8,13 @@ This repository contains the completed **Web Edition (v0.14.10)** and will be us
 
 ### An illustrated bookshelf for your stories
 
-![Author's Shelf — interactive bookshelf and 3D book preview](./docs/media/AuthorsShelf-README-Demo.gif)
+<img src="./docs/media/AuthorsShelf-README-Demo.gif" alt="Author’s Shelf interactive bookshelf and 3D book preview" width="480">
 
 Browse your personal library as a collection of illustrated books. Hover to explore, pull a book out of the shelf, view its cover in 3D, and open it for reading. Book covers are customizable, with a focus on a calm, tactile, hand-crafted feel.
 
 ### Three art styles, multiple ways to arrange
 
-![Author's Shelf — art styles and bookshelf layouts](./docs/media/AuthorsShelf-Styles-and-Layouts.gif)
+<img src="./docs/media/AuthorsShelf-Styles-and-Layouts.gif" alt="Author’s Shelf art styles and bookshelf layouts" width="480">
 
 Switch between three visual modes and three library layouts:
 
