@@ -1,94 +1,133 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"><title>页间 · Private reader</title>
-<style>
-:root{--bg:#f6f3ec;--paper:#fffcf6;--ink:#323a35;--muted:#7c8279;--line:#e0e1d6;--accent:#456b58;--size:20px;--leading:2;--width:740px;--gap:1em;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,sans-serif}body[data-theme=light]{--bg:#f5f6f5;--paper:#fff;--ink:#303a35;--line:#dedfdc}body[data-theme=dark]{--bg:#191e1c;--paper:#202723;--ink:#d9dfd8;--muted:#a1afa4;--line:#3b463f;--accent:#9ec4ac;color-scheme:dark}button,input,select{font:inherit}button,select{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line);gap:12px}.brand{font:24px Georgia,serif;letter-spacing:4px}.brand small{font:10px system-ui;letter-spacing:2px;color:var(--muted);margin-left:14px}.actions{display:flex;gap:8px}.layout{display:grid;grid-template-columns:285px 1fr;min-height:calc(100vh - 76px)}aside{padding:30px 22px;border-right:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}aside h2{font-size:18px;line-height:1.6;margin:12px 0}#search{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin:8px 0 20px}details{margin:10px 0}summary{cursor:pointer;padding:9px 0;font-weight:600}nav button{display:block;width:100%;text-align:left;border:0;padding:10px 12px;line-height:1.6;margin:3px 0;color:var(--muted)}nav button[aria-current=page]{background:var(--paper);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}.note{font-size:12px;line-height:1.9;color:var(--muted);margin-top:28px}.workspace{padding:30px 42px 60px;min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:28px;gap:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}#settings{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:0 auto 24px;max-width:920px}#settings[hidden]{display:none}.setting-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}label{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:12px}input[type=range]{width:100%;accent-color:var(--accent)}article{max-width:calc(var(--width) + 100px);margin:auto;background:var(--paper);padding:48px 50px 56px;border:1px solid var(--line);border-radius:3px;box-shadow:0 8px 35px #26392c04}.chapter-head{text-align:center;border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:32px}h1{font:500 27px/1.7 "Songti SC","Noto Serif CJK SC",serif;margin:12px 0}#meta{color:var(--muted);font-size:12px}#prose{font:var(--size)/var(--leading) "Songti SC",STSong,"Noto Serif CJK SC",serif;overflow-wrap:anywhere}#prose p{margin:0 0 var(--gap);white-space:pre-wrap}#prose h2,#prose h3{line-height:1.6}#prose blockquote{border-left:3px solid var(--line);padding-left:20px;color:var(--muted);margin:1em 0}#prose pre{white-space:pre-wrap;background:var(--bg);padding:14px;font-size:.8em}#prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}.chapter-nav{display:flex;justify-content:space-between;gap:12px;max-width:840px;margin:28px auto}.status{min-height:20px;font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}.sidebar-hidden .layout{grid-template-columns:1fr}.sidebar-hidden aside{display:none}#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0}#help{max-width:840px;margin:30px auto;color:var(--muted);font-size:13px;line-height:1.9}#help summary{color:var(--ink)}kbd{border:1px solid var(--line);padding:2px 5px;border-radius:4px}@media(max-width:800px){header{padding:0 16px}.brand small{display:none}.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px}nav{max-height:260px;overflow:auto}.workspace{padding:20px 14px}article{padding:28px 22px}.topline{align-items:flex-start}h1{font-size:23px}.actions button{padding:9px 8px}}@media print{header,aside,.topline,#settings,.chapter-nav,#help,#status{display:none}.layout{display:block}.workspace{padding:0}article{max-width:none;border:0;box-shadow:none;background:white;color:black}#progress{display:none}}
+# Author’s Shelf · 作者书架 — 0.1 原型
+解压后使用桌面 Chrome 或 Edge 打开 index.html。无需安装依赖或连接互联网。点击书脊展示封面，再点击封面或打开按钮进入扉页。添加作品时选择 Obsidian 中单本作品目录，再明确选择正文子目录。封面可自动识别封面.png / cover.jpg 等，也可手动选择。重启后书架配置保留，正文和封面需要重新连接。滚动阅读继承页间功能；批注仅在当前滚动阅读会话内保留，离开前请主动导出。导出的批注文件可能含原文摘录，请自行妥善保管。
 
-.panel{max-width:940px;margin:0 auto 24px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.panel h2{font-size:18px;margin-top:0}.panel input,.panel textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}.panel textarea{min-height:80px;resize:vertical}.panel .toolbar{margin-top:14px}.annotation{font:14px/1.8 system-ui!important;border-left:3px solid #b75555;background:color-mix(in srgb,#bd6262 9%,var(--paper));color:#a53e3e;padding:12px 16px;margin:10px 0 24px;white-space:pre-wrap;overflow-wrap:anywhere}.annotation.done{opacity:.65;border-color:var(--muted)}body[data-theme=dark] .annotation{color:#f2adad}.annotation blockquote{font-size:12px;margin:8px 0;border-left:2px solid var(--line);padding-left:10px}.annotation button{font-size:12px;margin:8px 6px 0 0;padding:5px 8px}.annotations-hidden #prose .annotation{display:none}#noteSelection{white-space:pre-wrap;max-height:130px;overflow:auto;padding:12px;border-left:3px solid var(--accent)}#searchResults{max-height:350px;overflow:auto}#searchResults button{display:block;text-align:left;width:100%;margin:8px 0;white-space:pre-wrap;line-height:1.7}.search-target{outline:2px solid var(--accent);outline-offset:5px}#noteList{max-height:450px;overflow:auto}#noteSummary{font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media print{.panel,.annotation button{display:none!important}.annotation{break-inside:avoid}}
+隐私：无 AI、无远程依赖、无主动网络请求；CSP 禁止外部连接，正文仅在内存中处理，不写回原稿。书名、作者、目录选择、扉页文案、配色及滚动位置可能保存在浏览器本地。第三方浏览器扩展、系统同步不在应用控制范围内。
 
-body{--bg:#f6f5f1;--paper:#fdfcf9;--ink:#343a35;--line:#e1e1d9}body[data-theme=paper]{--bg:#f6f5f1;--paper:#fdfcf9}header{display:none}.layout{display:block;min-height:100vh}aside{position:fixed;z-index:10;top:0;bottom:0;left:0;width:min(310px,90vw);overflow:auto;background:var(--paper);box-shadow:8px 0 32px #0001}.workspace{padding:12px 24px 48px}.topline{position:sticky;top:0;z-index:8;background:var(--bg);padding:10px 0;margin:0 auto 20px;max-width:900px}.toolbar button{border-color:transparent;padding:7px 10px}.workspace article{border:0;box-shadow:none;background:transparent;padding:24px 12px;max-width:var(--width)}.chapter-head{border:0}.annotation{border-left:1px solid #b66b68;background:transparent;padding:8px 12px;animation:noteIn .25s ease-out}.annotation blockquote{display:none}#noteEditor{margin:10px 0 20px;padding:12px;border:1px solid var(--line);box-shadow:none;animation:noteIn .25s ease-out}#noteEditor h2,#noteSelection{display:none}@keyframes noteIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-#addNote{position:relative}#addNote:is(:hover,:focus-visible,.hint-open)::after{content:attr(data-hint);position:absolute;top:calc(100% + 8px);right:0;width:min(260px,75vw);white-space:normal;text-align:left;line-height:1.6;padding:9px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 16px #0001;z-index:100;font-size:12px}.setting-grid label{display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}.setting-grid input[type=range]{display:block;height:24px;margin:0;padding:0;width:100%}#sizeValue{position:absolute;right:0;top:0;font-size:12px}
-</style></head><body class="sidebar-hidden"><div id="progress"></div>
-<header><div class="brand">页间<small>BETWEEN THE PAGES</small></div><div class="actions"><button id="demo">示例书籍</button><button id="open" class="primary">打开作品文件夹</button><input id="folder" type="file" webkitdirectory multiple hidden accept=".md,.txt"></div></header>
-<div class="layout"><aside><div class="eyebrow">Your private bookshelf</div><h2 id="book">示例 · 山海来信</h2><div id="count" class="eyebrow"></div><input id="search" type="search" placeholder="搜索章节标题…" aria-label="搜索章节标题"><nav id="contents" aria-label="章节目录"></nav><div class="note">只在你的浏览器中阅读。<br>不上传正文，不修改原文件。<br>阅读位置与排版偏好保存在此浏览器。</div><button id="forget">清除阅读记录</button></aside>
-<main class="workspace"><div class="topline"><span id="breadcrumb"></span><div class="toolbar"><button id="toggle" aria-expanded="false">目录</button><button id="addNote" data-hint="请先在正文的同一段落内选中文字，再点击「＋ 批注」。跨段批注请分别添加。" aria-label="增加批注：请先在正文的同一段落内选中文字，再点击「＋ 批注」。跨段批注请分别添加。">＋ 批注</button><button id="notesToggle">批注管理</button><button id="fullSearchToggle">全文搜索</button><button id="hideNotes" aria-pressed="false">隐藏批注</button><button id="settingsToggle" aria-expanded="false">Aa 排版</button></div></div>
-<section id="importPanel" hidden style="padding:24px;border:1px solid var(--line);background:var(--paper);border-radius:10px;margin-bottom:24px" aria-label="导入设置"><h2>选择章节范围</h2><p class="note">选择作品中存放章节的目录。无需移动文件或统一文件夹名称。</p><div class="setting-grid"><label>显示书名<input id="importName" style="padding:10px" placeholder="自定义书名"></label><label>章节所在目录<select id="importRoot"></select></label><label>目录显示方式<select id="importGrouping"><option value="folders">保留子文件夹分组</option><option value="flat">所有章节平铺</option></select></label></div><p id="importPreview" class="status"></p><button id="importConfirm" class="primary">开始阅读</button> <button id="importCancel">取消</button></section>
-<section id="fullSearchPanel" class="panel" hidden><h2>全文搜索</h2><label>搜索当前作品的正文<input id="fullQuery" type="search" placeholder="输入词句，按 Enter 搜索"></label><div class="toolbar"><button id="runSearch" class="primary">搜索</button></div><p id="searchStatus" role="status"></p><div id="searchResults"></div></section>
-<section id="noteEditor" class="panel" hidden><h2>添加 / 编辑批注</h2><div id="noteSelection"></div><div class="setting-grid"><label>类型<select id="noteType"><option>错字</option><option>措辞</option><option>情节</option><option>设定</option><option>评论</option></select></label><label>状态<select id="noteState"><option value="open">待处理</option><option value="done">已完成 / 归档</option></select></label></div><label>建议替换（可选）<textarea id="noteReplacement"></textarea></label><label>备注（可选）<textarea id="noteComment"></textarea></label><div class="toolbar"><button id="saveNote" class="primary">保存批注</button><button id="cancelNote">取消</button></div></section>
-<section id="notesPanel" class="panel" hidden><h2>批注管理</h2><p class="note">批注只保存在当前浏览器。请定期导出备份；清理浏览器数据可能丢失批注。</p><div class="toolbar"><button id="exportChanges">导出修改清单 .md</button><button id="exportNotes">备份批注 .json</button><button id="importNotes">恢复批注备份</button><input id="notesFile" type="file" accept=".json,application/json" hidden></div><label style="margin-top:16px">筛选<select id="noteFilter"><option value="all">全部</option><option value="open">待处理</option><option value="done">已完成 / 归档</option><option value="unplaced">待重新定位 / 缺失章节</option></select></label><p id="noteSummary"></p><div id="noteList"></div></section>
-<section id="settings" hidden aria-label="阅读排版"><div class="setting-grid"><label>主题<select id="theme"><option value="paper">暖纸</option><option value="light">明亮</option><option value="dark">夜读</option></select></label><label>字号 <span id="sizeValue"></span><input id="size" type="range" min="16" max="30" step="1"></label><label>行距<input id="leading" type="range" min="1.5" max="2.8" step="0.1"></label><label>正文宽度<input id="width" type="range" min="480" max="1000" step="20"></label><label>段落间距<input id="gap" type="range" min="0.5" max="2" step="0.1"></label></div></section>
-<article><div class="chapter-head"><div class="eyebrow" id="volume"></div><h1 id="title"></h1><div id="meta"></div></div><div id="prose"></div></article><div class="chapter-nav"><button id="prev">← 上一章</button><button id="next">下一章 →</button></div><div id="status" class="status" role="status" aria-live="polite"></div>
-<details id="help"><summary>如何连接自己的章节？</summary><ol><li>在浏览器打开此文件，点击「打开作品文件夹」。</li><li>选择作品文件夹；在导入面板选择章节所在目录。名称可以是「正文」「chapters」「草稿」或任意名称，也可以直接使用所选文件夹。</li><li>选择保留子文件夹分组（例如卷、篇、故事线），或把章节平铺。可自定义显示书名。</li><li>确认章节数量后点击「开始阅读」。在编辑器修改并保存后，再次选择同一作品文件夹以刷新。</li></ol><p>例如：示例作品 / chapters / 上篇 / 01 起程.md。文件夹与章节名完全由你决定。每个文件作为一章；一个文件包含多章的拆分暂不支持。</p><p>关闭页面后需要重新选择文件夹；导入设置和阅读位置会在此浏览器记忆。浏览器可能将选择提示称为「上传」，本页面只在本机读取文件，不发送正文。iCloud 文件需先下载到本机。</p><p>支持基础 Markdown 标题、加粗、斜体、引用与代码块。列表保留文字标记；YAML 属性和 %% 注释隐藏；双链显示文字，图片和嵌入显示占位提示。</p></details></main></div>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const KEY='authors-shelf-scroll-v1';
-function stored(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}}
-let prefs=stored(), chapters=[], current=0, shelf='demo', busy=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch{$('status').textContent='浏览器未允许保存偏好，本次仍可正常阅读。'}}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function inline(s){return esc(s).replace(/!\[\[[^\]]+\]\]/g,'〔嵌入内容〕').replace(/!\[[^\]]*\]\([^)]*\)/g,'〔图片〕').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,target,alias)=>alias||target).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')}
-function clean(s){return s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/,'').replace(/%%[\s\S]*?%%/g,'')}
-function markdown(raw,title){let lines=clean(raw).split('\n'), out=[], para=[], code=null, first=true;const flush=()=>{if(para.length){out.push('<p>'+inline(para.join('\n'))+'</p>');para=[]}};for(const line of lines){if(/^```/.test(line)){flush();if(code!==null){out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');code=null}else code=[];continue}if(code!==null){code.push(line);continue}let h=line.match(/^(#{1,6})\s+(.+)$/);if(h){flush();if(!(first&&h[1].length===1&&h[2].trim()===title.trim()))out.push('<h'+Math.min(6,h[1].length+1)+'>'+inline(h[2])+'</h'+Math.min(6,h[1].length+1)+'>');first=false;continue}if(!line.trim()){flush();continue}first=false;if(/^\s*(?:---+|\*\*\*+)\s*$/.test(line)){flush();out.push('<hr>')}else if(/^>\s?/.test(line)){flush();out.push('<blockquote>'+inline(line.replace(/^>\s?/,''))+'</blockquote>')}else if(/^\s*(?:[-*+] |\d+[.)] )/.test(line)){flush();out.push('<p>'+inline(line)+'</p>')}else para.push(line)}flush();if(code!==null)out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');return out.join('')}
-function number(s){let m=s.match(/^(\d+)/);if(m)return +m[1];m=s.match(/第([零〇一二两三四五六七八九十百千万\d]+)[卷章节]/);if(!m)return Infinity;if(/^\d+$/.test(m[1]))return +m[1];let total=0,section=0,n=0;const d={'零':0,'〇':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9},u={'十':10,'百':100,'千':1000};for(const c of m[1]){if(c in d)n=d[c];else if(c==='万'){total+=(section+n)*10000;section=0;n=0}else{section+=(n||1)*u[c];n=0}}return total+section+n}
-function compare(a,b){let aa=a.split('/'),bb=b.split('/');for(let i=0;i<Math.min(aa.length,bb.length);i++){let n=number(aa[i])-number(bb[i]);if(n&&!Number.isNaN(n))return n;let c=aa[i].localeCompare(bb[i],'zh-CN',{numeric:true});if(c)return c}return aa.length-bb.length}
-function selectFiles(files){return Array.from(files).filter(f=>/\.(md|txt)$/i.test(f.name)).map(file=>({file,path:(file.webkitRelativePath||file.name).replace(/\\/g,'/')})).filter(x=>!x.path.split('/').some(p=>p.startsWith('.'))).sort((a,b)=>compare(a.path,b.path))}
-function foldersOf(entries){const folders=new Set(['']);for(const {path} of entries){const parts=path.split('/').slice(1,-1);for(let n=1;n<=parts.length;n++)folders.add(parts.slice(0,n).join('/'))}return [...folders].sort(compare)}
-function inScope(entries,scope){return entries.filter(x=>!scope||x.path.split('/').slice(1).join('/').startsWith(scope+'/'))}
-function chapterList(entries,scope,grouping){return inScope(entries,scope).map(({file,path})=>{const relative=path.split('/').slice(1+(scope?scope.split('/').length:0));return {file,path,title:file.name.replace(/\.(md|txt)$/i,''),group:grouping==='flat'?'全部章节':relative.slice(0,-1).join(' / ')||'章节'}})}
-let pendingEntries=[],pendingRoot='';
-function previewImport(){const count=inScope(pendingEntries,$('importRoot').value).length;$('importPreview').textContent='将读取 '+count+' 个章节（.md / .txt），请确认所选目录不含大纲或设定。';$('importConfirm').disabled=!count}
+限制：本版为独立网页原型，不是 Obsidian 插件。分页使用实际页面高度测量，尚未完成专业出版排版、窗口改变后重新分页、精细纸张翻页、持久化封面、阅读位置跨模式同步和无原文批注持久化。浏览器端到端测试尚未完成。旧 reader.html 保留为独立备用阅读器。
 
-function remember(){if(!chapters.length)return;prefs.positions??={};prefs.positions[shelf]={path:chapters[current].path,y:window.scrollY};save()}
-function toc(){const nav=$('contents');nav.replaceChildren();const query=$('search').value.trim().toLocaleLowerCase();let groups=new Map();chapters.forEach((c,i)=>{if(!c.title.toLocaleLowerCase().includes(query))return;if(!groups.has(c.group)){const d=document.createElement('details');d.open=true;const s=document.createElement('summary');s.textContent=c.group;d.append(s);nav.append(d);groups.set(c.group,d)}const b=document.createElement('button');b.textContent=c.title;if(i===current)b.setAttribute('aria-current','page');b.onclick=()=>show(i);groups.get(c.group).append(b)});if(!groups.size)nav.textContent='没有匹配的章节'}
-async function show(i,restoreY=0,skipRemember=false){if(busy||!chapters[i])return;if(!skipRemember)remember();busy=true;try{$('prose').closest('article').before($('noteEditor'));$('noteEditor').hidden=true;const c=chapters[i];const raw=c.file?await c.file.text():c.text;current=i;$('title').textContent=c.title;$('volume').textContent=c.group;$('breadcrumb').textContent=c.group+' / '+(i+1)+' of '+chapters.length;$('prose').innerHTML=markdown(raw,c.title);textCache.set(c.path,blocks().map(e=>e.textContent));hashCache.set(c.path,await Promise.all(textCache.get(c.path).map(fingerprint)));pendingAnchor=null;decorateNotes();const n=Array.from(clean(raw).replace(/\s/g,'')).length;$('meta').textContent=n.toLocaleString()+' 字符 · 约 '+Math.max(1,Math.ceil(n/500))+' 分钟';$('prev').disabled=i===0;$('next').disabled=i===chapters.length-1;toc();renderNoteList();requestAnimationFrame(()=>{window.scrollTo(0,restoreY);busy=false;remember();progress()})}catch{busy=false;$('status').textContent='无法读取此章节。请确认文件已从 iCloud 下载，再重新选择文件夹。'}}
-function load(list,name,id,anchor){if(busy)return;remember();searchRun++;$('searchResults').replaceChildren();$('searchStatus').textContent='';pendingAnchor=null;editingNote=null;relinkId=null;textCache.clear();hashCache.clear();$('noteEditor').hidden=true;chapters=list;shelf=id;current=0;$('book').textContent=name;$('count').textContent=list.length+' CHAPTERS';$('search').value='';const pos=anchor||prefs.positions?.[id];const idx=pos?list.findIndex(c=>c.path===pos.path):-1;show(idx<0?0:idx,idx<0?0:pos.y||0,true);if(anchor){restoreFraction(anchor.fraction);if(Number.isInteger(anchor.block)){let wait=()=>{if(busy){requestAnimationFrame(wait);return}blocks()[anchor.block]?.scrollIntoView({block:'start'})};requestAnimationFrame(wait)}}}
-const NOTES_KEY='authors-shelf-private-notes-v2';
-let noteStore={}; try { noteStore=JSON.parse(localStorage.getItem(NOTES_KEY)||'{}'); } catch {}
-let pendingAnchor=null,editingNote=null,searchRun=0,notesVisible=true,relinkId=null;const textCache=new Map();
-const TYPES=['错字','措辞','情节','设定','评论'];
-function bookNotes(){return Array.isArray(noteStore[shelf])?noteStore[shelf]:[]}
-function persistNotes(){try{localStorage.setItem(NOTES_KEY,JSON.stringify(noteStore));return true}catch{$('status').textContent='本地保存失败，请导出批注备份。';return false}}
-async function fingerprint(t){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')}
-function blocks(){return Array.from($('prose').children).filter(e=>!e.classList.contains('annotation')&&e.id!=='noteEditor'&&e.tagName!=='HR')}
-function locate(note,texts){const hashes=hashCache.get(note.path)||[];const matches=[];hashes.forEach((h,i)=>{if(h===note.hash)matches.push(i)});let block=hashes[note.block]===note.hash?note.block:matches.length===1?matches[0]:-1;if(block<0||note.end>texts[block].length)return null;return {block,start:note.start,text:texts[block]}}
-const hashCache=new Map();
-function captureSelection(){const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;const r=sel.getRangeAt(0),bs=blocks(),block=bs.findIndex(e=>e.contains(r.startContainer)&&e.contains(r.endContainer));if(block<0){pendingAnchor=null;return}const quote=r.toString(),b=bs[block];if(!quote.trim()||quote.length>10000){pendingAnchor=null;return}const prefix=r.cloneRange();prefix.selectNodeContents(b);prefix.setEnd(r.startContainer,r.startOffset);const start=prefix.toString().length,path=chapters[current].path,hash=hashCache.get(path)?.[block];if(!hash)return;pendingAnchor={path,block,hash,start,end:start+quote.length};}
-$('prose').addEventListener('mouseup',captureSelection);$('prose').addEventListener('keyup',captureSelection);$('prose').addEventListener('touchend',()=>setTimeout(captureSelection,0));
-function openEditor(note,keepAnchor=false){editingNote=note?.id||null;if(note&&!keepAnchor)pendingAnchor={path:note.path,block:note.block,hash:note.hash,start:note.start,end:note.end};$('noteSelection').textContent=excerpt(pendingAnchor)||'原文未定位；可重新关联';$('noteType').value=note?.type||'评论';$('noteState').value=note?.state||'open';$('noteReplacement').value=note?.replacement||'';$('noteComment').value=note?.comment||'';let target=pendingAnchor&&pendingAnchor.path===chapters[current]?.path?blocks()[pendingAnchor.block]:null;if(target)target.after($('noteEditor'));else $('prose').closest('article').before($('noteEditor'));$('noteEditor').hidden=false;$('noteEditor').scrollIntoView({behavior:'smooth',block:'center'});$('noteComment').focus()}
-$('addNote').onpointerdown=e=>{captureSelection();e.preventDefault()};$('addNote').onclick=()=>{captureSelection();if(!pendingAnchor||pendingAnchor.path!==chapters[current]?.path){$('addNote').classList.add('hint-open');setTimeout(()=>$('addNote').classList.remove('hint-open'),3500);return}const old=bookNotes().find(n=>n.id===relinkId);openEditor(old||null,!!old);relinkId=null};
-$('cancelNote').onclick=()=>{$('noteEditor').hidden=true;editingNote=null;pendingAnchor=null};
-$('saveNote').onclick=()=>{if(!pendingAnchor)return;const comment=$('noteComment').value.trim(),replacement=$('noteReplacement').value;if(comment.length>20000||replacement.length>20000){$('status').textContent='备注或替换文字过长，请缩短到 20000 字符以内。';return}if(!comment&&!replacement){$('status').textContent='请填写备注或建议替换。';return}const list=bookNotes().slice();const old=list.find(n=>n.id===editingNote);const note={...pendingAnchor,id:old?.id||('note-'+Date.now()+'-'+Math.random().toString(36).slice(2)),type:$('noteType').value,state:$('noteState').value,comment,replacement,created:old?.created||new Date().toISOString()};const i=list.findIndex(n=>n.id===note.id);if(i<0)list.push(note);else list[i]=note;noteStore[shelf]=list;const ok=persistNotes();$('noteEditor').hidden=true;pendingAnchor=null;editingNote=null;decorateNotes();renderNoteList();if(ok)$('status').textContent='批注已保存。原稿未修改，请定期导出备份。'};
-function button(text,handler){const b=document.createElement('button');b.textContent=text;b.onclick=handler;return b}
-function excerpt(n){const texts=textCache.get(n.path);const loc=texts&&locate(n,texts);return loc?loc.text.slice(n.start,n.end):''}
-function noteCard(n,manager=false,unplaced=false){const card=document.createElement('div');card.className='annotation'+(n.state==='done'?' done':'');const head=document.createElement('strong');head.textContent=n.type+' · '+(n.state==='done'?'已处理':'待处理')+(unplaced?' · 待重新定位':'');card.append(head);if(manager){const path=document.createElement('div');path.textContent=n.path;card.append(path)}const quote=document.createElement('blockquote');quote.textContent=excerpt(n)||'原文未加载或已变化';card.append(quote);if(n.replacement){const t=document.createElement('div');t.textContent='建议替换：'+n.replacement;card.append(t)}if(n.comment){const t=document.createElement('div');t.textContent=n.comment;card.append(t)}card.append(button('编辑',()=>openEditor(n)),button(n.state==='done'?'设为待处理':'完成 / 归档',()=>{n.state=n.state==='done'?'open':'done';persistNotes();decorateNotes();renderNoteList()}),button('删除',()=>{if(!window.confirm('删除此条批注？此操作不会修改原稿。'))return;noteStore[shelf]=bookNotes().filter(x=>x.id!==n.id);persistNotes();decorateNotes();renderNoteList()}));if(manager)card.append(button('重新定位',()=>{relinkId=n.id;$('status').textContent='请打开目标章节，在同一段内选中新的原文，再点击「＋ 批注」。保存后保留原备注并更新定位。';}),button('打开章节',()=>{const i=chapters.findIndex(c=>c.path===n.path);if(i<0){$('status').textContent='当前导入范围中找不到此章节，请检查目录或文件名。';return}show(i)}));return card}
-function decorateNotes(){for(const e of $('prose').querySelectorAll('.annotation'))e.remove();const bs=blocks(),texts=bs.map(e=>e.textContent);let tails=new Map();for(const n of bookNotes().filter(n=>n.path===chapters[current]?.path&&n.state==='open')){const loc=locate(n,texts);if(!loc){const card=noteCard(n,true,true);$('prose').prepend(card);continue}const anchor=tails.get(loc.block)||bs[loc.block];const card=noteCard(n);anchor.after(card);tails.set(loc.block,card)}}
-function renderNoteList(){const list=$('noteList');list.replaceChildren();const all=bookNotes();let missing=0;for(const n of all){const absent=!chapters.some(c=>c.path===n.path);const unplaced=absent||(textCache.has(n.path)&&!locate(n,textCache.get(n.path))); if(unplaced)missing++;const filter=$('noteFilter').value;if((filter==='open'||filter==='done')&&n.state!==filter)continue;if(filter==='unplaced'&&!unplaced)continue;list.append(noteCard(n,true,unplaced))}$('noteSummary').textContent=all.length+' 条批注 · '+all.filter(n=>n.state==='open').length+' 条待处理 · '+missing+' 条已发现定位问题（未打开的章节在打开时检查）'}
-$('notesToggle').onclick=()=>{$('notesPanel').hidden=!$('notesPanel').hidden;renderNoteList()};$('noteFilter').onchange=renderNoteList;
-$('hideNotes').onclick=()=>{notesVisible=!notesVisible;document.body.classList.toggle('annotations-hidden',!notesVisible);$('hideNotes').textContent=notesVisible?'隐藏批注':'显示批注';$('hideNotes').setAttribute('aria-pressed',String(!notesVisible))};
-function download(name,text,type){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function safeName(){return ($('book').textContent||'作品').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,80)}
-function backup(){return {format:'between-pages-notes',version:2,book:shelf,name:$('book').textContent,exported:new Date().toISOString(),notes:bookNotes()}}
-$('exportNotes').onclick=()=>download(safeName()+'-批注备份.json',JSON.stringify(backup(),null,2),'application/json;charset=utf-8');
-function changesMarkdown(name,notes){const quoted=s=>String(s).split('\n').map(l=>'> '+l).join('\n');let out=['# '+name+' · 修改清单','', '导出时间：'+new Date().toISOString(),'','原稿未改动；以下为待人工处理的建议。',''];for(const path of [...new Set(notes.map(n=>n.path))].sort(compare)){out.push('## '+path,'');for(const n of notes.filter(n=>n.path===path)){out.push('### '+(n.state==='done'?'[已处理]':'[待处理]')+' '+n.type,'','定位：段落 '+(n.block+1)+'，字符 '+n.start+'–'+n.end,'');if(n.replacement)out.push('建议替换：',quoted(n.replacement),'');if(n.comment)out.push('备注：',quoted(n.comment),'')}}return out.join('\n')}
-$('exportChanges').onclick=()=>download(safeName()+'-修改清单.md',changesMarkdown($('book').textContent,bookNotes()),'text/markdown;charset=utf-8');
-function validateBackup(data){if(!data||data.format!=='between-pages-notes'||data.version!==2||typeof data.book!=='string'||!Array.isArray(data.notes)||data.notes.length>10000)throw Error('仅支持无原文的 v2 批注备份。');const ids=new Set();return data.notes.map(n=>{if(!n||!['id','path','hash','type','state','comment','replacement','created'].every(k=>typeof n[k]==='string')||!/^([a-f0-9]{64})$/.test(n.hash)||!['block','start','end'].every(k=>Number.isSafeInteger(n[k])&&n[k]>=0)||n.end<=n.start||n.end-n.start>10000||ids.has(n.id)||!TYPES.includes(n.type)||!['open','done'].includes(n.state))throw Error('无效批注');ids.add(n.id);return Object.fromEntries(['id','path','hash','block','start','end','type','state','comment','replacement','created'].map(k=>[k,n[k]]))})}
-$('importNotes').onclick=()=>$('notesFile').click();
-$('notesFile').onchange=async()=>{const file=$('notesFile').files[0];$('notesFile').value='';if(!file)return;const target=shelf;try{if(file.size>5*1024*1024)throw Error('备份超过 5 MB，请分作品备份。');const data=JSON.parse(await file.text());const incoming=validateBackup(data);if(shelf!==target)throw Error('作品已切换，请重新导入。');if(data.book!==shelf)throw Error('备份与当前作品的文件夹 / 章节范围不一致。请先打开原作品并选择相同范围。');const list=bookNotes().slice();let added=0;for(const n of incoming){if(!list.some(x=>x.id===n.id)){list.push(n);added++}}noteStore[shelf]=list;const ok=persistNotes();decorateNotes();renderNoteList();if(ok)$('status').textContent='已恢复 '+added+' 条批注。相同 ID 保留现有版本，不重复导入。'}catch(e){$('status').textContent='恢复失败：'+e.message}};
-$('fullSearchToggle').onclick=()=>{$('fullSearchPanel').hidden=!$('fullSearchPanel').hidden;if(!$('fullSearchPanel').hidden)$('fullQuery').focus()};
-function renderedTexts(raw,title){const box=document.createElement('div');box.innerHTML=markdown(raw,title);return Array.from(box.children).filter(e=>e.tagName!=='HR').map(e=>e.textContent)}
-function findMatches(text,query){const out=[];const t=text.toLocaleLowerCase(),q=query.toLocaleLowerCase();let i=0;while(q&&(i=t.indexOf(q,i))>=0){out.push(i);i+=q.length;if(out.length>=201)break}return out}
-async function fullSearch(){const query=$('fullQuery').value.trim();const run=++searchRun,book=shelf,source=chapters.slice();$('searchResults').replaceChildren();if(!query){$('searchStatus').textContent='请输入搜索词。';return}$('searchStatus').textContent='搜索中…';let total=0,errors=0;for(let i=0;i<source.length;i++){if(run!==searchRun||book!==shelf)return;const c=source[i];try{const raw=c.file?await c.file.text():c.text;if(run!==searchRun||book!==shelf)return;const texts=renderedTexts(raw,c.title);for(let b=0;b<texts.length;b++){const hits=findMatches(texts[b],query);for(const at of hits){total++;if(total>200)break;const block=b;const result=button(c.title+'\n…'+texts[b].slice(Math.max(0,at-30),at+query.length+50)+'…',async()=>{if(book!==shelf)return;await show(i);requestAnimationFrame(()=>{const target=blocks()[block];if(target){$('prose').querySelectorAll('.search-target').forEach(e=>e.classList.remove('search-target'));target.classList.add('search-target');target.scrollIntoView({behavior:'smooth',block:'center'})}})});$('searchResults').append(result)}if(total>200)break}}catch{errors++}if(total>200)break;await new Promise(resolve=>setTimeout(resolve,0))}if(run!==searchRun||book!==shelf)return;$('searchStatus').textContent=(total>200?'找到超过 200 处，仅显示前 200 处': '找到 '+total+' 处匹配')+(errors?'；'+errors+' 个章节读取失败，请检查本地文件。':'')}
-$('runSearch').onclick=fullSearch;$('fullQuery').onkeydown=e=>{if(e.key==='Enter')fullSearch()};
+## v0.2
+新增六种 CSS 封面模板、书架材质与翻页过渡。支持浏览器 IndexedDB 保存封面图片和只读目录句柄（不保存正文）。Chrome/Edge 支持目录选择器时可重新授权连接；不支持时仍需手动选择目录。浏览器可能撤销权限。原稿不写回。批注仍为会话内保存。测试使用虚构文本，通过 Chromium 注入页面测试书架、目录、翻页及滚动阅读；实际 file:// 启动和目录权限持久化尚未验证。没有进行完整安全审计。
 
-const samples=[['第一卷','1 第一章 雨停之后','雨停之后，旧车站的钟终于走到了六点。\n\n林间的雾还没有散。她把信纸折好，放回外套口袋，沿着通往山下的石阶慢慢走去。\n\n“你还会回来吗？”有人在身后问。\n\n她停了一下。远处，第一班列车正穿过河谷。\n\n“会的。”\n\n---\n\n这里是虚构示例，用来预览中文排版。你可以调整字号、行距、页面宽度与主题。你的真实章节不需要发送给任何人。'],['第一卷','2 第二章 山中的邮局','山里的邮局每周只开三天。\n\n门前挂着一枚褪色的铜铃，推门时，声音顺着空荡荡的柜台滚过去。\n\n柜台后坐着一位老人，手里拿着一张尚未写上地址的明信片。\n\n“寄往哪里？”\n\n“我还没想好。”\n\n> 有些信，在写下第一个字的时候，就已经开始了旅程。\n\n她在窗边坐下。纸页被日光照得发亮。'],['第二卷','10 第十章 远行的季节','入秋以后，河谷里的风有了新的方向。\n\n她带着一只旧箱子回到车站。箱子里装着书、地图，以及那封终于写好了地址的信。\n\n**这一回，她知道自己要去哪里。**\n\n这是第二卷的示例章节。目录会保留卷分组，并按章节数字排序。']];
-function demo(){load(samples.map(([g,t,text])=>({path:g+'/'+t+'.md',group:g,title:t,text})),'示例 · 山海来信','demo');$('status').textContent='正在阅读虚构示例。点击「打开作品文件夹」连接你自己的章节。'}
-$('folder').onchange=()=>{if(busy)return;pendingEntries=selectFiles($('folder').files);$('folder').value='';if(!pendingEntries.length){$('status').textContent='没有找到 .md 或 .txt 文件，请重新选择作品文件夹。';return}pendingRoot=pendingEntries[0].path.split('/')[0];const dirs=foldersOf(pendingEntries);const previous=prefs.imports?.[pendingRoot];$('importRoot').replaceChildren();for(const dir of dirs){const opt=document.createElement('option');opt.value=dir;opt.textContent=dir||'整个所选文件夹';$('importRoot').append(opt)}const body=dirs.filter(d=>d.split('/').at(-1)==='正文');$('importRoot').value=previous&&dirs.includes(previous.scope)?previous.scope:body.length===1?body[0]:'';$('importName').value=previous?.name||pendingRoot;$('importGrouping').value=previous?.grouping||'folders';$('importPanel').hidden=false;previewImport();$('importPanel').scrollIntoView({behavior:'smooth',block:'start'})};
-$('importRoot').onchange=previewImport;
-$('importConfirm').onclick=()=>{if(busy)return;const scope=$('importRoot').value,grouping=$('importGrouping').value,name=$('importName').value.trim()||pendingRoot;const list=chapterList(pendingEntries,scope,grouping);if(!list.length)return;prefs.imports??={};prefs.imports[pendingRoot]={scope,grouping,name};save();load(list,name,'folder:'+pendingRoot+'/'+scope);$('importPanel').hidden=true;$('status').textContent='已在本机打开 '+list.length+' 个章节。修改后重新选择同一文件夹即可刷新。';pendingEntries=[]};
-$('importCancel').onclick=()=>{$('importPanel').hidden=true;pendingEntries=[]};
-$('open').onclick=()=>$('folder').click();$('demo').onclick=demo;$('search').oninput=toc;$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);$('toggle').onclick=()=>{document.body.classList.toggle('sidebar-hidden');$('toggle').setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-hidden')))};$('settingsToggle').onclick=()=>{$('settings').hidden=!$('settings').hidden;$('settingsToggle').setAttribute('aria-expanded',String(!$('settings').hidden))};
-function apply(){const s=prefs.settings||{};for(const [key,value] of Object.entries({theme:'paper',size:20,leading:2,width:740,gap:1})){const v=s[key]??value;$(key).value=v;if(key==='theme')document.body.dataset.theme=v;else document.documentElement.style.setProperty('--'+key,v+(key==='size'||key==='width'?'px':key==='gap'?'em':''))}$('sizeValue').textContent=$('size').value+' px'}
-for(const key of ['theme','size','leading','width','gap'])$(key).oninput=()=>{prefs.settings??={};prefs.settings[key]=$(key).value;apply();save()};
-$('forget').onclick=()=>{prefs.positions={};save();$('status').textContent='已清除阅读位置，排版偏好保留。'};
-function readingAnchor(){let p=$('prose'),bs=blocks(),i=bs.findIndex(e=>e.getBoundingClientRect().bottom>0);return {path:chapters[current]?.path,block:Math.max(0,i),fraction:Math.max(0,Math.min(1,(scrollY-p.offsetTop)/Math.max(1,p.offsetHeight)))}}function restoreFraction(f){if(!Number.isFinite(f))return;let attempts=0;function wait(){if(busy&&attempts++<120){requestAnimationFrame(wait);return}if(!busy)window.scrollTo(0,$('prose').offsetTop+f*$('prose').offsetHeight)}requestAnimationFrame(wait)}function progress(){let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%'}let timer;window.addEventListener('scroll',()=>{progress();if(busy)return;clearTimeout(timer);timer=setTimeout(remember,250)},{passive:true});window.addEventListener('pagehide',remember);apply();if(window.parent===window)demo();
-</script></body></html>
+
+## v0.3
+- 新增原创 SVG 封面图案、多行书架、书籍侧面、双面翻页过渡、分卷标题页及正文页眉。
+- 修正目录跳转的双页对齐，按可用高度调整目录条目数。
+- 不增加任何外部资源或网络调用。
+- 仍需实际浏览器测试：文件夹授权恢复、极端长标题、窄屏目录、翻页动画及批注持久化。
+
+
+## v0.4 批注隐私更新
+本地保存 SHA-256 段落指纹、位置和作者填写的批注，不自动保存原文摘录。重复或修改的段落需手动重新定位。备份格式 v2，不兼容旧版。批注和建议替换文字由作者输入，可能包含原文，请自行注意。需要支持 Web Crypto 的浏览器。尚未完成浏览器交互验收。
+
+
+## v0.5
+完成即归档：已完成批注不再出现在正文，可在管理器恢复。无法匹配的待处理批注在章节顶部提示，可重新定位。双阅读模式新增章节及章节内比例同步（近似位置，非逐字）。增加分页标点及英文单词断行处理、减少动态效果偏好。仍为开发版本；真实目录权限、浏览器持久化和全面隐私审计待验证。
+
+## v0.6 双主题视觉更新
+默认 A 出版画廊，B 私人藏书室可在顶部切换，独立本地主题键保存。不改变作品配置、批注、目录句柄及正文处理。书架、光影、书籍和阅读页使用 CSS 与原有 SVG，不包含概念图。仍是独立网页，不是 Obsidian 原生插件。
+
+
+## v0.7 插画主题
+默认 A 几何插画，B 轻柔手绘，C 精致插画。支持横向堆叠与竖立排列；点击书脊展示封面，再点击进入阅读。主题与排列单独保存。参考图不随运行程序发布。仍为独立 HTML，非 Obsidian 原生插件。
+
+
+## v0.8
+新增混合排列、插画装饰细化和统一书库连接。书库仅保存只读目录句柄及作品子目录名称；首次选择书库后逐本选择子目录，之后打开作品尝试复用根目录授权。浏览器可能要求再次授权。
+
+## v0.9
+书脊细轮廓、四种装饰边框、按模板统一封面与书脊图案、抽书过渡。原数据结构及书库连接不变。
+
+
+## v0.10 书库维护
+- 备份书架：导出配置、封面、批注、进度，不包含自动提取正文。备份可能包含作者主动输入的敏感信息，请自行保管。
+- 恢复书架：替换当前配置，需重新授权目录。建议先备份。恢复不是事务性操作，存储失败可能导致部分恢复。
+- 打开有持久化句柄的作品时重新扫描；阅读界面可手动刷新。无句柄的浏览器需重新连接。
+- 关闭作品清除正文分页及文件引用。浏览器垃圾回收时机不受程序控制。
+- 本版未实现实时监听、段落级同步或实体书直接批注。
+
+## v0.11 审稿工作流（开发版）
+实体书模式选中同一页内同一段落的文字，再点击「批注」，填写意见并保存。批注管理器支持完成/归档和恢复，与滚动阅读器共享本地批注记录。正文改动导致指纹不匹配时标记待重新定位，可在滚动阅读器重新关联。两种模式采用相同 Markdown 文本块编号，阅读位置优先按段落恢复。实体书暂不在正文内绘制批注卡片，跨页选择不支持。仅通过语法检查，尚未完成浏览器交互和隐私验收。
+
+## v0.12 按需分页
+实体书仅分页当前章节，目录显示章节序号，页码为章节内页码。跨章翻页和目录跳转时重新分页；暂不预加载相邻章节。保留原有滚动阅读器及批注数据。测试使用离线 Chromium HTML 注入和模拟存储，真实小说首章 0.93 秒，105 万字符虚构小说首章 1.06 秒；未完成原生权限、存储及全面回归验收。测试小说不包含在发布包内。
+
+
+## v0.13
+相邻两章仅预读文本，不预分页；关闭作品或进入目录时清除缓存。修复单页位置锚点取值，刷新期间禁止并发分页。分页时暂不允许关闭。离线 Chromium 模拟存储测试通过；原生权限、真实数据库、备份和批注往返尚未验收。
+
+
+### v0.13.1
+简化主题与排列控件；横向和混合布局抽书后独立封面预览；作品及备份操作收纳。竖立排列保留原交互。
+
+
+## v0.13.2
+统一阅读配色，滚动目录默认收起，页内点击翻页，正文下方批注编辑及显示。实体书批注较长时页内滚动，不改变原稿。尚需人工验证。
+
+
+## v0.13.3
+页边批注、隐藏分页测量、边界提示、柔和翻页近似动画、滚动批注选择保留与排版控件对齐。窄屏旁注采用浮层。
+
+
+## v0.13.4
+统一抽书与封面动画；点击封面阅读，点击背景或 Esc 返回。作品管理集中于书架管理。阅读器未修改。
+
+
+### v0.13.5
+封面编辑入口、竖向悬停、书脊旋转方向、连续横向堆叠、章节搜索目录、实体书排版。无持久授权时保留本次会话的 File 引用（不保存正文）；重启仍可能需要重新授权。
+
+## v0.13.6
+新作品置于首位；横向与混合每组最多七本，滚轮切换；竖向按宽度分组，支持拖动与滚轮。底部提供组数和前后按钮。旧书顺序不自动迁移。
+
+
+v0.13.7: 分阶段抽书动画、实体书主题、实时排版（220ms 后重新分页）、返回书内目录。
+
+## v0.14.0
+连续横向浏览基础：滚轮、鼠标拖动、原生触控滑动；横竖书脊共享高度和厚度；横向抽书 1450ms。多层书架、惯性鼠标拖动、封面流和时间轴留待后续版本。
+
+### v0.14.0-fix
+Append new works; continuous shelf line; packed stacks; adaptive size and title fitting; downward-first horizontal animation and closed book edges. Browser visual testing pending.
+
+
+布局测试版：测试书架按钮临时展示42本虚构作品，仅供封面和滚动测试，不可阅读或编辑，不进入真实书库或备份。混合横放改用独立 flex 堆叠。
+
+## v0.14.1
+混合及横向每层三组，竖向第一次点击展示封面、第二次放大，细滚动条。窄屏可横向滚动。42 本测试模式保留。
+
+## v0.14.2
+混合排列整页多层书架；横向创作时间轴（作品设计可填写日期，未知日期不推断）；竖向低调进度标记及立体架上封面。42 本测试数据保留。
+
+## v0.14.3
+Compact mixed shelves and continuous timeline with year markers. Upright and reader unchanged.
+
+## v0.14.4
+混合书架布置模式：拖动或点击选择后移动，选择横放/竖放，按宽度自动分层，横摞最多5–6本。布局独立本地保存，测试布局仅内存。布局尚未纳入备份。
+
+### v0.14.4-fix
+Initialize mixed layout state before first render.
+
+## v0.14.5
+混合书架磁吸拖放：根据目标位置选择横竖方向，虚线预览，保存层与书堆归属。测试布局仅在内存中。
+
+
+## v0.14.6
+- 补充动画封底，减少飞行动画滤镜及背景模糊。
+- 竖向架上封面保留透视及纸张侧面。
+- 布置入口改为标题右侧铅笔，书架管理保留入口。
+
+### v0.14.7
+竖向架上封面使用六面模型，移除竖向 Mode B 槽位滤镜，放大时保留透视并增加中间关键帧。
+
+
+### v0.14.8
+竖向放大封面可拖动旋转，正面按钮复位；固定架上模型宽度，Mode B 避免逐帧书架重排。
+
+
+## v0.14.9
+- Mode B 混合排列取消逐书滤镜；220 条纹理路径合并为两条复合路径，保留原始纹理坐标。
+- 42 本测试书籍可进入内置虚构章节阅读；测试批注仅在内存中保存，退出阅读清理；测试时暂不开放滚动阅读器，避免其独立存储写入。
+- 保留原有动画轨迹、六面模型、布局与独立 reader.html。
+- 已进行 JavaScript 语法检查；尚未验证实际浏览器帧率。
+
+
+## v0.14.10
+修复目录导入静默失败，增加扫描状态、正文数量、错误提示及备用目录导入。备用方式不保存目录授权，重新打开页面后可能需要重新连接。
