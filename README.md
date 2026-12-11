@@ -14,13 +14,26 @@ Browse your personal library as a collection of illustrated books. Hover to expl
 
 ### Three art styles, multiple ways to arrange
 
-<img src="./docs/media/AuthorsShelf-Styles-and-Layouts.gif" alt="Author’s Shelf art styles and bookshelf layouts" width="480">
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="./docs/media/AuthorsShelf-Styles-and-Layouts-Clean.gif" alt="Author’s Shelf: three art styles and bookshelf layouts" width="320"><br>
+      <sub>Art styles &amp; bookshelf layouts</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="./docs/media/AuthorsShelf-Reading-Modes.gif" alt="Author’s Shelf: paginated book reading and continuous scrolling" width="320"><br>
+      <sub>Two reading modes</sub>
+    </td>
+  </tr>
+</table>
 
 Switch between three visual modes and three library layouts:
 
 - **Upright bookshelf** — stand books together on a continuous shelf and unfold a cover before opening it.
 - **Mixed bookshelf** — combine upright books and horizontal stacks; use arrangement mode to drag and reposition books.
 - **Creation timeline** — browse works grouped by their creation dates, newest first.
+
+Read in **paginated mode** for a book-like page-turning experience, or switch to **continuous scroll mode** to read chapters in a flowing layout.
 
 Other Web Edition features include local folder import for manuscript chapters, a customizable reading experience, book-cover design options, and local reading progress.
 
